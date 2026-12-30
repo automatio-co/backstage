@@ -117,6 +117,30 @@ new FlatRuleTester().run(RULE, rule, {
       output: `#!/usr/bin/env node\n${header}\n`,
     },
     {
+      code: '//\n\n// Generated.\nfoo();\n',
+      options,
+      errors: [{ messageId: 'missing' }],
+      output: `${header}\n\n\n// Generated.\nfoo();\n`,
+    },
+    {
+      code: '#!/usr/bin/env node\n//\n\n// Generated.\nfoo();\n',
+      options,
+      errors: [{ messageId: 'missing' }],
+      output: `#!/usr/bin/env node\n${header}\n\n\n// Generated.\nfoo();\n`,
+    },
+    {
+      code: crlf('//\n\n// Generated.\nfoo();\n'),
+      options,
+      errors: [{ messageId: 'missing' }],
+      output: crlf(`${header}\n\n\n// Generated.\nfoo();\n`),
+    },
+    {
+      code: '// Generated.\nfoo();\n',
+      options,
+      errors: [{ messageId: 'missing' }],
+      output: `${header}\n\n// Generated.\nfoo();\n`,
+    },
+    {
       code: crlf('foo();\nbar();\n'),
       options,
       errors: [{ messageId: 'missing' }],

@@ -149,6 +149,21 @@ module.exports = {
               .replaceAll(YEAR_PLACEHOLDER, String(new Date().getFullYear()))
               .replace(/\r?\n/g, eol);
 
+            // An empty `//` comment at the top is a placeholder, such as the
+            // one that code generators leave to be replaced by the header. The
+            // header gets the line break that the placeholder had, so that the
+            // result matches the output of the notice plugin that this rule
+            // replaced, and generated code stays unchanged.
+            const placeholder = rest.match(
+              /^\s*\/\/[^\S\r\n]*(?=\r?\n|$)/,
+            )?.[0];
+            if (placeholder !== undefined) {
+              return fixer.replaceTextRange(
+                [shebang.length, shebang.length + placeholder.length],
+                before + newHeader + eol,
+              );
+            }
+
             return fixer.insertTextAfterRange(
               [0, shebang.length],
               before + newHeader + after,

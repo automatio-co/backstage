@@ -91,6 +91,8 @@ import { example } from './example';
 
 With `--fix`, a missing header is added at the top of the file, after the shebang line if there is one.
 
+An empty `//` comment at the top of the file is treated as a placeholder and replaced by the header. Other comments are kept, and the header is added above them.
+
 If the comments at the top of the file already mention a copyright or a license, the problem is reported but not fixed, because the notice might belong to someone else. Update the notice yourself, or keep it and turn the rule off for that file. A header that comes after code isn't moved either.
 
 Files with a Jest setting such as `@jest-environment` in a comment aren't fixed. Jest only reads these from a block comment at the very top of a file, so add the header below that comment yourself.
