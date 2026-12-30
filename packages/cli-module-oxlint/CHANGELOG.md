@@ -1,5 +1,16 @@
 # @backstage/cli-module-oxlint
 
+## 0.2.0-next.1
+
+### Minor Changes
+
+- 5e37a17: **BREAKING**: The Oxlint configuration factory no longer loads `eslint-plugin-notice`, which is unmaintained. If you enabled `notice/notice`, use `backstage/require-copyright-header` instead, and set its `header` option to the full header comment, with `{{year}}` as the year.
+
+### Patch Changes
+
+- Updated dependencies
+  - @backstage/eslint-plugin@0.4.1-next.1
+
 ## 0.1.2-next.0
 
 ### Patch Changes

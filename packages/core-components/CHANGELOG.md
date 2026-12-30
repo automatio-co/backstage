@@ -1,5 +1,14 @@
 # @backstage/core-components
 
+## 0.18.18-next.2
+
+### Patch Changes
+
+- fc4ec53: Deprecated `ErrorPage` and `ErrorPageClassKey`. In the new frontend system, use `NotFoundErrorPage` from `@backstage/frontend-plugin-api` for missing pages or `ErrorDisplay` from the same package for retryable plugin errors. Pass the plugin, error, and reset callback to `ErrorDisplay`. For other status pages, compose your own page using `@backstage/ui`.
+- 4fe828d: Updated the deprecation guidance for `ItemCardGrid` to recommend `Grid` from `@backstage/ui`.
+- Updated dependencies
+  - @backstage/ui@0.20.2-next.2
+
 ## 0.18.18-next.1
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @backstage/plugin-catalog
 
+## 2.2.1-next.2
+
+### Patch Changes
+
+- 4fe828d: Updated layouts to use the standalone `Grid` and `GridItem` components from `@backstage/ui` with no visual changes.
+- Updated dependencies
+  - @backstage/core-components@0.18.18-next.2
+  - @backstage/catalog-client@1.16.6-next.1
+  - @backstage/ui@0.20.2-next.2
+
 ## 2.2.1-next.1
 
 ### Patch Changes
